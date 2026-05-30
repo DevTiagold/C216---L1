@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    container_name: at3_fastapi_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    restart: always
+
+  tests:
+    build: .
+    container_name: at3_fastapi_tests
+    volumes:
+      - .:/app
+    command: pytest -v
